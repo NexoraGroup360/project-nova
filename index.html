@@ -4,222 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#065f46">
-<title>NOVA | Student Productivity</title>
+<meta name="theme-color" content="#064e3b">
+<title>NOVA | NEXORA TECHNOLOGIES</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#f0fdf7;
- color:#12372a;
-}
-
-header{
- background:linear-gradient(135deg,#064e3b,#047857);
- color:white;
- text-align:center;
- padding:38px 15px 34px;
-}
-
-header h1{
- font-size:52px;
- font-weight:900;
- letter-spacing:8px;
-}
-
-header p{
- margin-top:10px;
- color:#d1fae5;
- font-size:14px;
- letter-spacing:.5px;
-}
-
-.container{
- max-width:850px;
- margin:27px auto;
- padding:0 16px;
-}
-
-.welcome{margin-bottom:23px}
-
-.welcome h2{
- font-size:23px;
- margin-bottom:7px;
- color:#064e3b;
-}
-
-.welcome p{
- font-size:14px;
- color:#64748b;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-
-.card{
- background:white;
- border:1px solid #d1fae5;
- border-radius:17px;
- padding:21px 17px;
- min-height:135px;
- cursor:pointer;
- box-shadow:0 4px 14px rgba(6,95,70,.07);
- transition:.2s;
-}
-
-.card:active{transform:scale(.97)}
-
+body{font-family:Arial,sans-serif;background:#f0fdf7;color:#12372a}
+header{background:linear-gradient(135deg,#064e3b,#047857);color:white;text-align:center;padding:35px 15px}
+header h1{font-size:49px;letter-spacing:8px;font-weight:900}
+header p{margin-top:9px;color:#d1fae5;font-size:13px}
+.container{max-width:850px;margin:25px auto;padding:0 15px}
+.welcome{margin-bottom:22px}
+.welcome h2{color:#064e3b;font-size:23px;margin-bottom:7px}
+.welcome p{color:#64748b;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:white;border:1px solid #d1fae5;border-radius:16px;padding:20px 16px;min-height:135px;cursor:pointer;box-shadow:0 4px 14px #065f4610}
+.card:active{transform:scale(.98)}
 .card .emoji{font-size:30px}
-
-.card h3{
- margin-top:13px;
- font-size:16px;
- color:#065f46;
-}
-
-.card p{
- margin-top:6px;
- color:#718096;
- font-size:12px;
- line-height:1.5;
-}
-
-.page{
- display:none;
- background:white;
- border:1px solid #d1fae5;
- border-radius:17px;
- padding:20px;
- margin-top:18px;
- box-shadow:0 4px 14px rgba(6,95,70,.07);
-}
-
+.card h3{margin-top:12px;color:#065f46;font-size:16px}
+.card p{font-size:12px;color:#64748b;margin-top:6px;line-height:1.5}
+.page{display:none;background:white;border:1px solid #d1fae5;border-radius:16px;padding:19px;margin-top:18px;box-shadow:0 4px 14px #065f4610}
 .page.active{display:block}
-
-.page h2{
- margin-bottom:17px;
- color:#065f46;
-}
-
-.back{
- border:0;
- background:#d1fae5;
- color:#065f46;
- padding:10px 15px;
- border-radius:9px;
- margin-bottom:18px;
- font-weight:bold;
-}
-
-label{
- display:block;
- font-size:13px;
- font-weight:bold;
- color:#475569;
-}
-
-input:not([type=checkbox]){
- width:100%;
- padding:12px;
- border:1px solid #cbded3;
- border-radius:9px;
- margin:8px 0 14px;
- font-size:14px;
- background:#fafffc;
-}
-
-button.action{
- background:#047857;
- color:white;
- border:0;
- padding:12px 17px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
-}
-
-button.action:active{background:#064e3b}
-
-.item{
- display:flex;
- align-items:center;
- gap:10px;
- border:1px solid #d1fae5;
- padding:12px;
- border-radius:10px;
- margin-top:10px;
-}
-
-.item span{
- flex:1;
- overflow-wrap:anywhere;
- font-size:14px;
-}
-
-.item small{
- color:#64748b;
- line-height:1.7;
-}
-
-.delete{
- border:0;
- background:#fee2e2;
- color:#b91c1c;
- padding:8px 10px;
- border-radius:7px;
- cursor:pointer;
-}
-
-.done{
- text-decoration:line-through;
- color:#94a3b8;
-}
-
-.empty{
- color:#94a3b8;
- font-size:13px;
- margin-top:15px;
-}
-
-.stat{
- background:#ecfdf5;
- padding:16px;
- border-radius:12px;
- margin-top:15px;
-}
-
-.progress-bg{
- height:12px;
- background:#d1fae5;
- border-radius:10px;
- overflow:hidden;
- margin:13px 0;
-}
-
-.progress-fill{
- height:100%;
- width:0;
- background:linear-gradient(90deg,#047857,#34d399);
- transition:.3s;
-}
-
-footer{
- text-align:center;
- color:#94a3b8;
- font-size:12px;
- padding:30px 10px;
-}
-
+.page h2{color:#065f46;margin-bottom:15px}
+.back{background:#d1fae5;color:#065f46;border:0;padding:10px 15px;border-radius:8px;font-weight:bold;margin-bottom:18px;cursor:pointer}
+label{display:block;font-size:13px;font-weight:bold;color:#475569;margin:10px 0 6px}
+input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #cbded3;border-radius:9px;margin-bottom:10px;font-size:14px;background:#fafffc}
+.action{background:#047857;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 0}
+.secondary{background:#d1fae5;color:#065f46}
+.danger{background:#fee2e2;color:#b91c1c;border:0;padding:8px 10px;border-radius:7px;cursor:pointer}
+.item{display:flex;align-items:center;gap:10px;border:1px solid #d1fae5;padding:12px;border-radius:10px;margin-top:10px}
+.item-info{flex:1;min-width:0}
+.item small{color:#64748b;line-height:1.7}
+.item b{overflow-wrap:anywhere}
+.item input[type=checkbox]{width:18px;height:18px}
+.done{text-decoration:line-through;color:#94a3b8}
+.empty{color:#94a3b8;font-size:13px;margin-top:15px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.summary div{background:#ecfdf5;padding:14px;border-radius:10px}
+.summary strong{display:block;color:#065f46;font-size:21px}
+.summary small{color:#64748b}
+.section-title{color:#065f46;font-size:17px;margin-top:23px;margin-bottom:9px}
+.status{font-size:12px;color:#64748b;margin-top:8px;line-height:1.6}
+.session-time{color:#065f46;font-weight:bold;font-size:13px}
+.session-done{background:#f0fdf4;border-color:#a7f3d0}
+.progress-box{background:#ecfdf5;padding:17px;border-radius:12px;margin-top:15px}
+.progress-bg{height:12px;background:#d1fae5;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:#059669;width:0;transition:.3s}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:30px 10px}
 @media(max-width:450px){
- header h1{font-size:55px}
- .grid{gap:11px}
- .card{padding:16px 13px;min-height:125px}
+ header h1{font-size:43px}
+ .card{padding:16px 12px;min-height:125px}
  .card h3{font-size:14px}
+ .page{padding:14px}
 }
 </style>
 </head>
@@ -228,7 +64,7 @@ footer{
 
 <header>
 <h1>NOVA</h1>
-<p>Plan smarter. Study better. Achieve more.</p>
+<p>PLAN SMARTER. STUDY BETTER. ACHIEVE MORE.</p>
 </header>
 
 <div class="container">
@@ -239,36 +75,36 @@ footer{
 </div>
 
 <div class="grid">
-
 <div class="card" onclick="openPage('planner')">
 <div class="emoji">📚</div>
 <h3>Study Planner</h3>
-<p>Organise your study sessions.</p>
+<p>Plan sessions, manage your timetable and receive reminders.</p>
 </div>
 
 <div class="card" onclick="openPage('tasks')">
 <div class="emoji">✅</div>
 <h3>Task Manager</h3>
-<p>Manage homework and assignments.</p>
+<p>Organise homework and assignments.</p>
 </div>
 
 <div class="card" onclick="openPage('exams')">
 <div class="emoji">📅</div>
 <h3>Exam Countdown</h3>
-<p>Keep track of upcoming exams.</p>
+<p>Track your upcoming examinations.</p>
 </div>
 
 <div class="card" onclick="openPage('progress')">
 <div class="emoji">📈</div>
 <h3>Progress Tracker</h3>
-<p>See your completed tasks.</p>
+<p>Monitor your productivity.</p>
+</div>
 </div>
 
-</div>
-
+<!-- STUDY PLANNER -->
 <section class="page" id="planner">
 <button class="back" onclick="home()">← Home</button>
-<h2>📚 Study Planner</h2>
+<h2>📚 Smart Study Planner</h2>
+<p class="status">Create your study sessions and NOVA will calculate the duration automatically.</p>
 
 <label>Subject</label>
 <input id="studySubject" placeholder="e.g. Mathematics">
@@ -276,52 +112,79 @@ footer{
 <label>Study date</label>
 <input id="studyDate" type="date">
 
-<label>Study time</label>
+<label>Start time</label>
 <input id="studyTime" type="time">
 
-<button class="action" onclick="addStudy()">Add study session</button>
+<label>End time</label>
+<input id="studyEndTime" type="time">
+
+<button class="action" onclick="addStudy()">＋ Add Study Session</button>
+
+<div class="summary">
+<div><strong id="sessionCount">0</strong><small>Total sessions</small></div>
+<div><strong id="totalHours">0h</strong><small>Planned study time</small></div>
+</div>
+
+<h3 class="section-title">🔔 Notifications</h3>
+<button class="action" onclick="enableNotifications()">Enable Notifications</button>
+<p class="status" id="notificationStatus">Notifications are not enabled.</p>
+
+<h3 class="section-title">📅 Daily Timetable</h3>
+<label>Choose a date</label>
+<input type="date" id="timetableDate" onchange="renderStudies()">
+<div id="dailyTimetable"></div>
+
+<h3 class="section-title">📖 All Study Sessions</h3>
 <div id="studyList"></div>
 </section>
 
+<!-- TASK MANAGER -->
 <section class="page" id="tasks">
 <button class="back" onclick="home()">← Home</button>
 <h2>✅ Task Manager</h2>
 
-<label>Task</label>
+<label>Task name</label>
 <input id="taskInput" placeholder="e.g. Complete Science homework">
 
 <label>Due date</label>
 <input id="taskDate" type="date">
 
-<button class="action" onclick="addTask()">Add task</button>
+<button class="action" onclick="addTask()">＋ Add Task</button>
 <div id="taskList"></div>
 </section>
 
+<!-- EXAM COUNTDOWN -->
 <section class="page" id="exams">
 <button class="back" onclick="home()">← Home</button>
 <h2>📅 Exam Countdown</h2>
 
 <label>Exam name</label>
-<input id="examName" placeholder="e.g. Final Examination">
+<input id="examName" placeholder="e.g. Mathematics Examination">
 
 <label>Exam date</label>
 <input id="examDate" type="date">
 
-<button class="action" onclick="addExam()">Add exam</button>
+<button class="action" onclick="addExam()">＋ Add Exam</button>
 <div id="examList"></div>
 </section>
 
+<!-- PROGRESS TRACKER -->
 <section class="page" id="progress">
 <button class="back" onclick="home()">← Home</button>
 <h2>📈 Progress Tracker</h2>
-<p>Complete tasks in Task Manager to increase your progress.</p>
+<p class="status">Your progress is calculated from completed tasks.</p>
 
-<div class="stat">
-<h3 id="progressPercent">0%</h3>
+<div class="progress-box">
+<h2 id="progressPercent">0%</h2>
 <div class="progress-bg">
 <div class="progress-fill" id="progressFill"></div>
 </div>
 <p id="progressText">0 of 0 tasks completed</p>
+</div>
+
+<div class="summary">
+<div><strong id="completedCount">0</strong><small>Completed tasks</small></div>
+<div><strong id="pendingCount">0</strong><small>Pending tasks</small></div>
 </div>
 </section>
 
@@ -332,20 +195,25 @@ footer{
 </footer>
 
 <script>
-const load = key => {
+function load(key){
  try{
-  return JSON.parse(localStorage.getItem("nova_"+key))||[];
- }catch(e){
-  return [];
- }
-};
+  return JSON.parse(localStorage.getItem("nova_"+key)) || [];
+ }catch(e){return [];}
+}
 
-const save = (key,data) =>
+function save(key,data){
  localStorage.setItem("nova_"+key,JSON.stringify(data));
+}
 
 let studies=load("studies");
 let tasks=load("tasks");
 let exams=load("exams");
+
+function todayString(){
+ const d=new Date();
+ const offset=d.getTimezoneOffset();
+ return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
 
 function openPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -359,65 +227,209 @@ function home(){
  window.scrollTo(0,0);
 }
 
-function escapeHTML(s){
+function esc(s){
  return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function addStudy(){
- let subject=document.getElementById("studySubject").value.trim();
- let date=document.getElementById("studyDate").value;
- let time=document.getElementById("studyTime").value;
+function formatTime(t){
+ if(!t)return "";
+ const [h,m]=t.split(":").map(Number);
+ return (h%12||12)+":"+String(m).padStart(2,"0")+" "+(h>=12?"PM":"AM");
+}
 
- if(!subject||!date||!time){
-  alert("Please fill all fields.");
+function duration(start,end){
+ if(!start||!end)return null;
+ const [sh,sm]=start.split(":").map(Number);
+ const [eh,em]=end.split(":").map(Number);
+ const n=(eh*60+em)-(sh*60+sm);
+ if(n<=0)return null;
+ return Math.floor(n/60)+"h "+n%60+"m";
+}
+
+// STUDY PLANNER
+
+function addStudy(){
+ const subject=document.getElementById("studySubject").value.trim();
+ const date=document.getElementById("studyDate").value;
+ const time=document.getElementById("studyTime").value;
+ const end=document.getElementById("studyEndTime").value;
+
+ if(!subject||!date||!time||!end){
+  alert("Please fill in all fields.");
   return;
  }
 
- studies.push({subject,date,time});
+ if(end<=time){
+  alert("End time must be later than start time.");
+  return;
+ }
+
+ studies.push({subject,date,time,endTime:end,done:false});
  save("studies",studies);
 
  document.getElementById("studySubject").value="";
  document.getElementById("studyDate").value="";
  document.getElementById("studyTime").value="";
+ document.getElementById("studyEndTime").value="";
 
- renderStudies();
-}
-
-function renderStudies(){
- let el=document.getElementById("studyList");
-
- el.innerHTML=studies.length?studies.map((s,i)=>`
- <div class="item">
- <span><b>${escapeHTML(s.subject)}</b><br>
- <small>${escapeHTML(s.date)} · ${escapeHTML(s.time)}</small></span>
- <button class="delete" onclick="deleteStudy(${i})">Delete</button>
- </div>`).join(""):'<p class="empty">No study sessions yet.</p>';
+ document.getElementById("timetableDate").value=date;
+ renderAll();
 }
 
 function deleteStudy(i){
  studies.splice(i,1);
  save("studies",studies);
- renderStudies();
+ renderAll();
 }
 
+function toggleStudy(i){
+ studies[i].done=!studies[i].done;
+ save("studies",studies);
+ renderAll();
+}
+
+function studyHTML(s,i){
+ return `
+ <div class="item ${s.done?"session-done":""}">
+ <div class="item-info">
+ <b class="${s.done?"done":""}">${esc(s.subject)}</b><br>
+ <small>${esc(s.date)}</small><br>
+ <span class="session-time">
+ ${formatTime(s.time)} – ${formatTime(s.endTime)}
+ </span><br>
+ <small>Duration: ${duration(s.time,s.endTime)||"Not available"}</small>
+ </div>
+ <input type="checkbox" ${s.done?"checked":""}
+ onchange="toggleStudy(${i})" title="Mark completed">
+ <button class="danger" onclick="deleteStudy(${i})">Delete</button>
+ </div>`;
+}
+
+function renderStudies(){
+ const date=document.getElementById("timetableDate").value||todayString();
+
+ const sorted=studies.map((s,i)=>({...s,index:i}))
+ .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+ document.getElementById("studyList").innerHTML=sorted.length?
+ sorted.map(s=>studyHTML(s,s.index)).join("") :
+ '<p class="empty">No study sessions yet.</p>';
+
+ const day=sorted.filter(s=>s.date===date);
+
+ document.getElementById("dailyTimetable").innerHTML=day.length?
+ day.map(s=>studyHTML(s,s.index)).join("") :
+ '<p class="empty">No sessions planned for this date.</p>';
+
+ document.getElementById("sessionCount").textContent=studies.length;
+
+ let total=0;
+ studies.forEach(s=>{
+  const [sh,sm]=s.time.split(":").map(Number);
+  const [eh,em]=s.endTime.split(":").map(Number);
+  const n=(eh*60+em)-(sh*60+sm);
+  if(n>0)total+=n;
+ });
+
+ document.getElementById("totalHours").textContent=
+ Math.floor(total/60)+"h "+total%60+"m";
+}
+
+// NOTIFICATION SYSTEM
+
+async function enableNotifications(){
+ if(!("Notification" in window)){
+  alert("This browser does not support notifications.");
+  return;
+ }
+
+ try{
+  const permission=await Notification.requestPermission();
+
+  if(permission==="granted"){
+   document.getElementById("notificationStatus").textContent=
+   "✅ Notifications enabled. Keep NOVA open to receive reminders.";
+
+   new Notification("NOVA Notifications Enabled",{
+    body:"Your study reminders are ready!"
+   });
+  }else{
+   document.getElementById("notificationStatus").textContent=
+   "Notification permission was not granted. Check browser settings.";
+  }
+ }catch(e){
+  alert("Could not enable notifications. Please check your browser settings.");
+ }
+}
+
+function reminder(key,title,message){
+ let sent={};
+ try{
+  sent=JSON.parse(localStorage.getItem("nova_notified")||"{}");
+ }catch(e){}
+
+ if(sent[key])return;
+
+ if(Notification.permission==="granted"){
+  try{
+   new Notification(title,{body:message});
+   sent[key]=true;
+   localStorage.setItem("nova_notified",JSON.stringify(sent));
+  }catch(e){}
+ }
+}
+
+function checkReminders(){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+
+ const now=new Date();
+ const today=todayString();
+ const minute=now.getHours()*60+now.getMinutes();
+
+ studies.forEach(s=>{
+  if(s.date!==today||s.done||!s.time||!s.endTime)return;
+
+  const [sh,sm]=s.time.split(":").map(Number);
+  const [eh,em]=s.endTime.split(":").map(Number);
+  const start=sh*60+sm;
+  const end=eh*60+em;
+
+  const key=s.date+"_"+s.time+"_"+s.endTime+"_"+s.subject;
+
+  if(minute===start-5){
+   reminder(key+"_before","📚 NOVA Reminder",
+   s.subject+" starts in 5 minutes!");
+  }
+
+  if(minute===start){
+   reminder(key+"_start","⏰ Time to Study!",
+   "Your "+s.subject+" session starts now!");
+  }
+
+  if(minute===end){
+   reminder(key+"_end","✅ Session Complete!",
+   "Your "+s.subject+" session has ended.");
+  }
+ });
+}
+
+// TASK MANAGER
+
 function addTask(){
- let name=document.getElementById("taskInput").value.trim();
- let date=document.getElementById("taskDate").value;
+ const name=document.getElementById("taskInput").value.trim();
+ const date=document.getElementById("taskDate").value;
 
  if(!name||!date){
-  alert("Please enter the task and due date.");
+  alert("Please enter a task and due date.");
   return;
  }
 
  tasks.push({name,date,done:false});
  save("tasks",tasks);
-
  document.getElementById("taskInput").value="";
  document.getElementById("taskDate").value="";
-
  renderAll();
 }
 
@@ -434,57 +446,36 @@ function deleteTask(i){
 }
 
 function renderTasks(){
- let el=document.getElementById("taskList");
-
- el.innerHTML=tasks.length?tasks.map((t,i)=>`
+ document.getElementById("taskList").innerHTML=tasks.length?
+ tasks.map((t,i)=>`
  <div class="item">
- <input type="checkbox" style="width:18px;margin:0"
- ${t.done?"checked":""} onchange="toggleTask(${i})">
- <span class="${t.done?"done":""}">
- ${escapeHTML(t.name)}<br>
- <small>Due: ${escapeHTML(t.date)}</small>
- </span>
- <button class="delete" onclick="deleteTask(${i})">Delete</button>
- </div>`).join(""):'<p class="empty">No tasks added yet.</p>';
+ <input type="checkbox" ${t.done?"checked":""}
+ onchange="toggleTask(${i})">
+ <div class="item-info">
+ <b class="${t.done?"done":""}">${esc(t.name)}</b><br>
+ <small>Due: ${esc(t.date)}</small>
+ </div>
+ <button class="danger" onclick="deleteTask(${i})">Delete</button>
+ </div>`).join("") :
+ '<p class="empty">No tasks added yet.</p>';
 }
 
+// EXAM COUNTDOWN
+
 function addExam(){
- let name=document.getElementById("examName").value.trim();
- let date=document.getElementById("examDate").value;
+ const name=document.getElementById("examName").value.trim();
+ const date=document.getElementById("examDate").value;
 
  if(!name||!date){
-  alert("Please enter the exam name and date.");
+  alert("Please enter an exam name and date.");
   return;
  }
 
  exams.push({name,date});
  save("exams",exams);
-
  document.getElementById("examName").value="";
  document.getElementById("examDate").value="";
-
  renderExams();
-}
-
-function renderExams(){
- let el=document.getElementById("examList");
-
- el.innerHTML=exams.length?exams.map((e,i)=>{
-  let target=new Date(e.date+"T00:00:00");
-  let today=new Date();
-  today.setHours(0,0,0,0);
-
-  let days=Math.ceil((target-today)/86400000);
-  let msg=days<0?"Exam completed":
-          days===0?"Exam is today!":
-          days+" days remaining";
-
-  return `<div class="item">
-  <span><b>${escapeHTML(e.name)}</b><br>
-  <small>${escapeHTML(e.date)} · ${msg}</small></span>
-  <button class="delete" onclick="deleteExam(${i})">Delete</button>
-  </div>`;
- }).join(""):'<p class="empty">No exams added yet.</p>';
 }
 
 function deleteExam(i){
@@ -493,15 +484,41 @@ function deleteExam(i){
  renderExams();
 }
 
+function renderExams(){
+ document.getElementById("examList").innerHTML=exams.length?
+ exams.map((e,i)=>{
+  const target=new Date(e.date+"T00:00:00");
+  const now=new Date();
+  now.setHours(0,0,0,0);
+  const days=Math.ceil((target-now)/86400000);
+  const message=days<0?"Exam completed":
+   days===0?"Exam is today!":days+" days remaining";
+
+  return `<div class="item">
+  <div class="item-info">
+  <b>${esc(e.name)}</b><br>
+  <small>${esc(e.date)} · ${message}</small>
+  </div>
+  <button class="danger" onclick="deleteExam(${i})">Delete</button>
+  </div>`;
+ }).join("") :
+ '<p class="empty">No exams added yet.</p>';
+}
+
+// PROGRESS TRACKER
+
 function renderProgress(){
- let done=tasks.filter(t=>t.done).length;
- let total=tasks.length;
- let percent=total?Math.round(done/total*100):0;
+ const completed=tasks.filter(t=>t.done).length;
+ const pending=tasks.length-completed;
+ const percent=tasks.length?
+ Math.round(completed/tasks.length*100):0;
 
  document.getElementById("progressPercent").textContent=percent+"%";
  document.getElementById("progressFill").style.width=percent+"%";
  document.getElementById("progressText").textContent=
- done+" of "+total+" tasks completed";
+ completed+" of "+tasks.length+" tasks completed";
+ document.getElementById("completedCount").textContent=completed;
+ document.getElementById("pendingCount").textContent=pending;
 }
 
 function renderAll(){
@@ -511,7 +528,18 @@ function renderAll(){
  renderProgress();
 }
 
+document.getElementById("timetableDate").value=todayString();
+
 renderAll();
+
+// Check reminders every 15 seconds while the page is open.
+checkReminders();
+setInterval(checkReminders,15000);
+
+// Recheck when user returns to the website.
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)checkReminders();
+});
 </script>
 
 </body>
