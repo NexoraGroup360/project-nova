@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>NOVA | NEXORA TECHNOLOGIES</title>
 
@@ -221,6 +222,7 @@ margin-top:34px;
 }
 
 .view{display:none}
+
 .view.active{
 display:block;
 animation:enter .22s ease;
@@ -318,6 +320,7 @@ box-shadow:0 6px 13px #635bff25;
 }
 
 .btn:hover{filter:brightness(1.04)}
+
 .btn.light{
 background:#f0efff;
 color:#554ce5;
@@ -503,7 +506,9 @@ font-size:12px;
 opacity:0;
 pointer-events:none;
 transition:.2s;
-z-index:10;
+z-index:100;
+max-width:90%;
+text-align:center;
 }
 
 .toast.show{
@@ -554,8 +559,6 @@ NOVA
 
 <main>
 
-<!-- HOME PAGE -->
-
 <section id="homeView" class="view active">
 
 <div class="hero">
@@ -576,28 +579,28 @@ One focused step at a time.
 
 <div class="grid">
 
-<button class="app-card" onclick="navigate('planner')">
+<button type="button" class="app-card" data-page="planner">
 <div class="app-icon purple">📚</div>
 <span class="card-arrow">↗</span>
 <h3>Study Planner</h3>
 <p>Build your timetable, edit sessions and track your study hours.</p>
 </button>
 
-<button class="app-card" onclick="navigate('tasks')">
+<button type="button" class="app-card" data-page="tasks">
 <div class="app-icon mint">✓</div>
 <span class="card-arrow">↗</span>
 <h3>Task Manager</h3>
 <p>Organise homework, assignments and the next things to finish.</p>
 </button>
 
-<button class="app-card" onclick="navigate('exams')">
+<button type="button" class="app-card" data-page="exams">
 <div class="app-icon amber">▦</div>
 <span class="card-arrow">↗</span>
 <h3>Exam Countdown</h3>
 <p>Keep important exam dates in view and prepare ahead.</p>
 </button>
 
-<button class="app-card" onclick="navigate('progress')">
+<button type="button" class="app-card" data-page="progress">
 <div class="app-icon blue">↗</div>
 <span class="card-arrow">↗</span>
 <h3>Progress Tracker</h3>
@@ -612,12 +615,10 @@ One focused step at a time.
 
 </section>
 
-<!-- STUDY PLANNER PAGE -->
-
 <section id="plannerView" class="view">
 
 <div class="page-head">
-<button class="back" onclick="goHome()">←</button>
+<button type="button" class="back" data-action="home">←</button>
 <div class="page-title">
 <h1>Study Planner</h1>
 <p>Plan sessions and manage your daily timetable.</p>
@@ -627,7 +628,6 @@ One focused step at a time.
 <div class="panel">
 
 <h2 id="studyFormTitle">＋ Add a study session</h2>
-
 <input type="hidden" id="editStudyIndex">
 
 <div class="form-grid">
@@ -655,69 +655,55 @@ One focused step at a time.
 </div>
 
 <div class="btn-row">
-<button class="btn" id="studySaveBtn" onclick="saveStudy()">＋ Add session</button>
-<button class="btn light" id="studyCancelBtn" onclick="cancelStudyEdit()" style="display:none">Cancel</button>
+<button type="button" class="btn" id="studySaveBtn" data-action="save-study">＋ Add session</button>
+<button type="button" class="btn light" id="studyCancelBtn" data-action="cancel-study" style="display:none">Cancel</button>
 </div>
 
 </div>
 
 <div class="stats">
-
 <div class="stat">
 <strong id="sessionCount">0</strong>
 <span>Total sessions</span>
 </div>
-
 <div class="stat">
 <strong id="totalHours">0h</strong>
 <span>Planned study time</span>
 </div>
-
 </div>
 
 <div class="panel">
-
 <h2>🔔 Study reminders</h2>
-
-<button class="btn light" onclick="enableNotifications()">
+<button type="button" class="btn light" data-action="notifications">
 Enable notifications
 </button>
-
 <p class="muted" id="notificationStatus">
 Get a reminder 5 minutes before a session, at its start and at its end.
 NOVA must remain open for reminders to run.
 </p>
-
 </div>
 
 <div class="panel">
-
 <h2>▦ Daily timetable</h2>
-
 <div class="field">
 <label for="timetableDate">SELECT DATE</label>
-<input type="date" id="timetableDate" onchange="renderStudies()">
+<input type="date" id="timetableDate">
 </div>
-
 <div id="dailyTimetable"></div>
-
 </div>
 
 <div class="list-head">
 <h3>All study sessions</h3>
 <small>Newest schedule first</small>
 </div>
-
 <div id="studyList"></div>
 
 </section>
 
-<!-- TASK MANAGER PAGE -->
-
 <section id="tasksView" class="view">
 
 <div class="page-head">
-<button class="back" onclick="goHome()">←</button>
+<button type="button" class="back" data-action="home">←</button>
 <div class="page-title">
 <h1>Task Manager</h1>
 <p>Turn your plans into finished work.</p>
@@ -725,37 +711,29 @@ NOVA must remain open for reminders to run.
 </div>
 
 <div class="panel">
-
 <h2>＋ Add a task</h2>
-
 <div class="field">
 <label for="taskInput">TASK NAME</label>
 <input id="taskInput" placeholder="e.g. Complete Electricity numericals">
 </div>
-
 <div class="field">
 <label for="taskDate">DUE DATE</label>
 <input id="taskDate" type="date">
 </div>
-
-<button class="btn" onclick="addTask()">＋ Add task</button>
-
+<button type="button" class="btn" data-action="add-task">＋ Add task</button>
 </div>
 
 <div class="list-head">
 <h3>Your tasks</h3>
 </div>
-
 <div id="taskList"></div>
 
 </section>
 
-<!-- EXAM COUNTDOWN PAGE -->
-
 <section id="examsView" class="view">
 
 <div class="page-head">
-<button class="back" onclick="goHome()">←</button>
+<button type="button" class="back" data-action="home">←</button>
 <div class="page-title">
 <h1>Exam Countdown</h1>
 <p>Know what is coming next.</p>
@@ -763,37 +741,29 @@ NOVA must remain open for reminders to run.
 </div>
 
 <div class="panel">
-
 <h2>＋ Add an examination</h2>
-
 <div class="field">
 <label for="examName">EXAM NAME</label>
 <input id="examName" placeholder="e.g. Science">
 </div>
-
 <div class="field">
 <label for="examDate">EXAM DATE</label>
 <input id="examDate" type="date">
 </div>
-
-<button class="btn" onclick="addExam()">＋ Add exam</button>
-
+<button type="button" class="btn" data-action="add-exam">＋ Add exam</button>
 </div>
 
 <div class="list-head">
 <h3>Upcoming examinations</h3>
 </div>
-
 <div id="examList"></div>
 
 </section>
 
-<!-- PROGRESS TRACKER PAGE -->
-
 <section id="progressView" class="view">
 
 <div class="page-head">
-<button class="back" onclick="goHome()">←</button>
+<button type="button" class="back" data-action="home">←</button>
 <div class="page-title">
 <h1>Progress Tracker</h1>
 <p>A clear view of the work you have completed.</p>
@@ -801,35 +771,29 @@ NOVA must remain open for reminders to run.
 </div>
 
 <div class="panel">
-
 <h2>Your task progress</h2>
-
-<strong id="progressPercent" style="font:700 36px 'Space Grotesk';color:#5149db">
-0%
-</strong>
-
+<strong id="progressPercent" style="font:700 36px 'Space Grotesk';color:#5149db">0%</strong>
 <div class="progress-track">
 <div class="progress-fill" id="progressFill"></div>
 </div>
-
-<p class="muted" id="progressText">
-0 of 0 tasks completed
-</p>
-
+<p class="muted" id="progressText">0 of 0 tasks completed</p>
 </div>
 
 <div class="stats">
-
 <div class="stat">
 <strong id="completedCount">0</strong>
 <span>Completed tasks</span>
 </div>
-
 <div class="stat">
 <strong id="pendingCount">0</strong>
 <span>Pending tasks</span>
 </div>
+</div>
 
+<div class="panel">
+<h2>Study sessions completed</h2>
+<strong id="completedSessions" style="font:700 30px 'Space Grotesk';color:#5149db">0</strong>
+<p class="muted">Completed study sessions</p>
 </div>
 
 </section>
@@ -837,363 +801,862 @@ NOVA must remain open for reminders to run.
 </main>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-
 'use strict';
 
-/* DATA STORAGE */
+/* ==============================
+   NOVA DATA
+============================== */
 
-function load(key){
+function loadData(key){
 try{
-return JSON.parse(localStorage.getItem('nova_'+key))||[];
-}
-catch(e){
+const data=JSON.parse(localStorage.getItem('nova_'+key));
+return Array.isArray(data)?data:[];
+}catch(error){
 return [];
 }
 }
 
-function save(key,data){
+function saveData(key,data){
+try{
 localStorage.setItem('nova_'+key,JSON.stringify(data));
+}catch(error){
+showToast('Unable to save data in this browser.');
+}
 }
 
-let studies=load('studies');
-let tasks=load('tasks');
-let exams=load('exams');
+let studies=loadData('studies');
+let tasks=loadData('tasks');
+let exams=loadData('exams');
 
+let editingStudyIndex=null;
+let toastTimer=null;
 
-/* GENERAL FUNCTIONS */
+/* ==============================
+   GENERAL HELPERS
+============================== */
 
-function todayString(){
-const d=new Date();
-return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function byId(id){
+return document.getElementById(id);
 }
 
-function toast(msg){
-const el=document.getElementById('toast');
-el.textContent=msg;
-el.classList.add('show');
+function showToast(message){
+const element=byId('toast');
+element.textContent=message;
+element.classList.add('show');
 
-setTimeout(()=>{
-el.classList.remove('show');
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+element.classList.remove('show');
 },2300);
 }
 
-function navigate(id){
-document.querySelectorAll('.view').forEach(v=>{
-v.classList.remove('active');
-});
-
-document.getElementById(id+'View').classList.add('active');
-
-history.pushState({view:id},'','#'+id);
-
-renderAll();
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function goHome(){
-document.querySelectorAll('.view').forEach(v=>{
-v.classList.remove('active');
-});
-
-document.getElementById('homeView').classList.add('active');
-
-history.pushState({view:'home'},'','#home');
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showFromHash(){
-const id=location.hash.replace('#','');
-
-const valid=['planner','tasks','exams','progress'];
-
-document.querySelectorAll('.view').forEach(v=>{
-v.classList.remove('active');
-});
-
-document.getElementById(
-valid.includes(id)?id+'View':'homeView'
-).classList.add('active');
-
-renderAll();
-}
-
-window.addEventListener('popstate',showFromHash);
-
-
-/* SECURITY AND FORMATTING */
-
-function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,char=>({
 '&':'&amp;',
 '<':'&lt;',
 '>':'&gt;',
 '"':'&quot;',
 "'":'&#39;'
-}[c]));
+}[char]));
 }
 
-function formatTime(t){
-if(!t)return '';
-
-const [h,m]=t.split(':').map(Number);
-
-return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM');
+function todayString(){
+const date=new Date();
+return new Date(date.getTime()-date.getTimezoneOffset()*60000)
+.toISOString().slice(0,10);
 }
 
-function duration(a,b){
-if(!a||!b)return '—';
+function formatTime(value){
+if(!value)return '';
 
-const [ah,am]=a.split(':').map(Number);
-const [bh,bm]=b.split(':').map(Number);
+const parts=value.split(':').map(Number);
+const hours=parts[0];
+const minutes=parts[1];
 
-const n=bh*60+bm-(ah*60+am);
-
-return n>0?
-Math.floor(n/60)+'h '+n%60+'m':
-'—';
+return (hours%12||12)+':'+String(minutes).padStart(2,'0')+' '+(hours>=12?'PM':'AM');
 }
 
+function duration(start,end){
+if(!start||!end)return '—';
 
-/* STUDY PLANNER */
+const a=start.split(':').map(Number);
+const b=end.split(':').map(Number);
+
+const minutes=b[0]*60+b[1]-(a[0]*60+a[1]);
+
+if(minutes<=0)return '—';
+
+return Math.floor(minutes/60)+'h '+minutes%60+'m';
+}
+
+function dateDifference(dateString){
+const today=new Date(todayString()+'T00:00:00');
+const target=new Date(dateString+'T00:00:00');
+
+return Math.round((target-today)/86400000);
+}
+
+function formatDate(dateString){
+if(!dateString)return '';
+const date=new Date(dateString+'T00:00:00');
+return date.toLocaleDateString(undefined,{
+day:'numeric',
+month:'short',
+year:'numeric'
+});
+}
+
+/* ==============================
+   PAGE NAVIGATION
+============================== */
+
+const pageNames=['home','planner','tasks','exams','progress'];
+
+function showPage(page,updateHistory=true){
+if(!pageNames.includes(page))page='home';
+
+document.querySelectorAll('.view').forEach(section=>{
+section.classList.remove('active');
+});
+
+const target=byId(page+'View');
+
+if(!target){
+byId('homeView').classList.add('active');
+return;
+}
+
+target.classList.add('active');
+
+if(updateHistory){
+const newHash=page==='home'?'#home':'#'+page;
+
+if(location.hash!==newHash){
+history.pushState({page:page},'',newHash);
+}
+}
+
+renderAll();
+
+window.scrollTo({top:0,behavior:'instant'});
+}
+
+function readPageFromHash(){
+const page=location.hash.replace('#','');
+return pageNames.includes(page)?page:'home';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+showPage(readPageFromHash(),false);
+});
+
+window.addEventListener('popstate',()=>{
+showPage(readPageFromHash(),false);
+});
+
+/* ==============================
+   STUDY PLANNER
+============================== */
 
 function saveStudy(){
+const subject=byId('studySubject').value.trim();
+const date=byId('studyDate').value;
+const start=byId('studyTime').value;
+const end=byId('studyEndTime').value;
 
-const subject=document.getElementById('studySubject').value.trim();
-const date=document.getElementById('studyDate').value;
-const time=document.getElementById('studyTime').value;
-const end=document.getElementById('studyEndTime').value;
-
-const edit=document.getElementById('editStudyIndex').value;
-
-if(!subject||!date||!time||!end){
+if(!subject||!date||!start||!end){
 alert('Please fill in the subject, date, start time and end time.');
 return;
 }
 
-if(end<=time){
+if(end<=start){
 alert('End time must be later than start time.');
 return;
 }
 
-if(edit!==''){
+if(editingStudyIndex!==null){
+const old=studies[editingStudyIndex];
 
-const i=Number(edit);
+if(!old){
+cancelStudyEdit();
+return;
+}
 
-if(!studies[i])return;
-
-studies[i]={
-...studies[i],
+studies[editingStudyIndex]={
+...old,
 subject:subject,
 date:date,
-time:time,
+time:start,
 endTime:end
 };
 
-toast('Study session updated');
+showToast('Study session updated');
 
 }else{
-
 studies.push({
 subject:subject,
 date:date,
-time:time,
+time:start,
 endTime:end,
 done:false
 });
 
-toast('Study session added');
-
+showToast('Study session added');
 }
 
-save('studies',studies);
+saveData('studies',studies);
 
-document.getElementById('timetableDate').value=date;
+byId('timetableDate').value=date;
 
 cancelStudyEdit();
-
 renderAll();
-
 }
 
-function editStudy(i){
+function editStudy(index){
+const study=studies[index];
+if(!study)return;
 
-const s=studies[i];
+editingStudyIndex=index;
 
-if(!s)return;
+byId('studySubject').value=study.subject||'';
+byId('studyDate').value=study.date||'';
+byId('studyTime').value=study.time||'';
+byId('studyEndTime').value=study.endTime||'';
 
-document.getElementById('studySubject').value=s.subject;
-document.getElementById('studyDate').value=s.date;
-document.getElementById('studyTime').value=s.time;
-document.getElementById('studyEndTime').value=s.endTime||'';
+byId('studyFormTitle').textContent='✎ Edit study session';
+byId('studySaveBtn').textContent='Save changes';
+byId('studyCancelBtn').style.display='inline-block';
 
-document.getElementById('editStudyIndex').value=i;
-
-document.getElementById('studyFormTitle').textContent='✎ Edit study session';
-
-document.getElementById('studySaveBtn').textContent='Save changes';
-
-document.getElementById('studyCancelBtn').style.display='inline-block';
-
-document.getElementById('studySubject').scrollIntoView({
+byId('studySubject').scrollIntoView({
 behavior:'smooth',
 block:'center'
 });
-
 }
 
 function cancelStudyEdit(){
+editingStudyIndex=null;
 
-[
-'studySubject',
-'studyDate',
-'studyTime',
-'studyEndTime',
-'editStudyIndex'
-].forEach(id=>{
-document.getElementById(id).value='';
-});
+byId('studySubject').value='';
+byId('studyDate').value='';
+byId('studyTime').value='';
+byId('studyEndTime').value='';
 
-document.getElementById('studyFormTitle').textContent='＋ Add a study session';
-
-document.getElementById('studySaveBtn').textContent='＋ Add session';
-
-document.getElementById('studyCancelBtn').style.display='none';
-
+byId('studyFormTitle').textContent='＋ Add a study session';
+byId('studySaveBtn').textContent='＋ Add session';
+byId('studyCancelBtn').style.display='none';
 }
 
-function deleteStudy(i){
+function deleteStudy(index){
+if(!studies[index])return;
 
 if(!confirm('Delete this study session?'))return;
 
-studies.splice(i,1);
+studies.splice(index,1);
 
-save('studies',studies);
+saveData('studies',studies);
 
-renderAll();
-
-toast('Session deleted');
-
-}
-
-function toggleStudy(i){
-
-studies[i].done=!studies[i].done;
-
-save('studies',studies);
+if(editingStudyIndex===index)cancelStudyEdit();
+else if(editingStudyIndex!==null&&editingStudyIndex>index)editingStudyIndex--;
 
 renderAll();
-
+showToast('Session deleted');
 }
 
-function studyHTML(s,i){
+function toggleStudy(index){
+if(!studies[index])return;
 
+studies[index].done=!studies[index].done;
+
+saveData('studies',studies);
+renderAll();
+}
+
+function studyHTML(study,index){
 return `
-<article class="item ${s.done?'completed':''}">
-
+<article class="item ${study.done?'completed':''}">
 <div class="item-info">
-
-<b>${esc(s.subject)}</b>
-
-<small>${esc(s.date)}</small>
-
+<b>${escapeHTML(study.subject)}</b>
+<small>${escapeHTML(formatDate(study.date))}</small>
 <span class="time">
-${formatTime(s.time)} – ${formatTime(s.endTime)}
-· ${duration(s.time,s.endTime)}
+${formatTime(study.time)} – ${formatTime(study.endTime)}
+· ${duration(study.time,study.endTime)}
 </span>
-
 </div>
+
+<input class="check"
+type="checkbox"
+${study.done?'checked':''}
+data-action="toggle-study"
+data-index="${index}"
+aria-label="Mark session completed">
+
+<div class="item-actions">
+<button type="button" class="mini"
+data-action="edit-study" data-index="${index}">Edit</button>
+
+<button type="button" class="mini red"
+data-action="delete-study" data-index="${index}">Delete</button>
+</div>
+</article>`;
+}
+
+function renderStudies(){
+const date=byI
+  d('timetableDate').value||todayString();
+
+const filtered=studies
+.map((study,index)=>({...study,index}))
+.filter(study=>study.date===date)
+.sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+
+const timetable=byId('dailyTimetable');
+
+if(filtered.length===0){
+timetable.innerHTML='<div class="empty">No study sessions planned for this date.</div>';
+}else{
+timetable.innerHTML=filtered.map(study=>studyHTML(study,study.index)).join('');
+}
+
+const total=studies.length;
+
+const totalMinutes=studies.reduce((sum,study)=>{
+if(!study.time||!study.endTime)return sum;
+
+const start=study.time.split(':').map(Number);
+const end=study.endTime.split(':').map(Number);
+
+const minutes=(end[0]*60+end[1])-(start[0]*60+start[1]);
+
+return sum+(minutes>0?minutes:0);
+},0);
+
+byId('sessionCount').textContent=total;
+byId('totalHours').textContent=
+Math.floor(totalMinutes/60)+'h '+totalMinutes%60+'m';
+
+const list=byId('studyList');
+
+const sorted=studies
+.map((study,index)=>({...study,index}))
+.sort((a,b)=>{
+const first=(b.date||'')+(b.time||'');
+const second=(a.date||'')+(a.time||'');
+return first.localeCompare(second);
+});
+
+if(sorted.length===0){
+list.innerHTML='<div class="empty">No study sessions yet. Add your first session above.</div>';
+}else{
+list.innerHTML=sorted.map(study=>
+studyHTML(study,study.index)
+).join('');
+}
+}
+
+/* ==============================
+   TASK MANAGER
+============================== */
+
+function addTask(){
+const name=byId('taskInput').value.trim();
+const date=byId('taskDate').value;
+
+if(!name){
+alert('Please enter a task name.');
+return;
+}
+
+tasks.push({
+name:name,
+date:date,
+done:false
+});
+
+saveData('tasks',tasks);
+
+byId('taskInput').value='';
+byId('taskDate').value='';
+
+renderAll();
+showToast('Task added successfully');
+}
+
+function toggleTask(index){
+if(!tasks[index])return;
+
+tasks[index].done=!tasks[index].done;
+
+saveData('tasks',tasks);
+renderAll();
+}
+
+function deleteTask(index){
+if(!tasks[index])return;
+
+if(!confirm('Delete this task?'))return;
+
+tasks.splice(index,1);
+
+saveData('tasks',tasks);
+renderAll();
+
+showToast('Task deleted');
+}
+
+function renderTasks(){
+const list=byId('taskList');
+
+const sorted=tasks
+.map((task,index)=>({...task,index}))
+.sort((a,b)=>{
+if(a.done!==b.done)return a.done?1:-1;
+return (a.date||'').localeCompare(b.date||'');
+});
+
+if(sorted.length===0){
+list.innerHTML='<div class="empty">No tasks yet. Add something you need to complete.</div>';
+return;
+}
+
+list.innerHTML=sorted.map(task=>`
+<article class="item ${task.done?'completed':''}">
 
 <input
 class="check"
 type="checkbox"
-${s.done?'checked':''}
-onchange="toggleStudy(${i})"
-aria-label="Mark session completed"
->
+${task.done?'checked':''}
+data-action="toggle-task"
+data-index="${task.index}"
+aria-label="Mark task completed">
+
+<div class="item-info">
+<b>${escapeHTML(task.name)}</b>
+<small>${task.date?'Due: '+escapeHTML(formatDate(task.date)):'No due date set'}</small>
+</div>
 
 <div class="item-actions">
-
-<button class="mini" onclick="editStudy(${i})">
-Edit
-</button>
-
-<button class="mini red" onclick="deleteStudy(${i})">
+<button type="button"
+class="mini red"
+data-action="delete-task"
+data-index="${task.index}">
 Delete
 </button>
-
 </div>
 
 </article>
-`;
-
+`).join('');
 }
 
-function renderStudies(){
+/* ==============================
+   EXAM COUNTDOWN
+============================== */
 
-const date=
-document.getElementById('timetableDate').value||todayString();
+function addExam(){
+const name=byId('examName').value.trim();
+const date=byId('examDate').value;
 
-const sorted=studies
-.map((s,i)=>({...s,index:i}))
-.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-
-document.getElementById('studyList').innerHTML=sorted.length?
-sorted.map(s=>studyHTML(s,s.index)).join(''):
-'<div class="empty">No study sessions yet. Add your first session above.</div>';
-
-const day=sorted.filter(s=>s.date===date);
-
-document.getElementById('dailyTimetable').innerHTML=day.length?
-day.map(s=>studyHTML(s,s.index)).join(''):
-'<div class="empty">No sessions planned for this date.</div>';
-
-document.getElementById('sessionCount').textContent=studies.length;
-
-let total=0;
-
-studies.forEach(s=>{
-
-const a=s.time;
-const b=s.endTime||'00:00';
-
-if(a&&b){
-
-const [ah,am]=a.split(':').map(Number);
-const [bh,bm]=b.split(':').map(Number);
-
-const n=bh*60+bm-(ah*60+am);
-
-if(n>0)total+=n;
-
-}
-
-});
-
-document.getElementById('totalHours').textContent=
-Math.floor(total/60)+'h '+total%60+'m';
-
-}
-
-
-/* NOTIFICATIONS */
-
-async function enableNotifications(){
-
-if(!('Notification' in window)){
-alert('This browser does not support notifications.');
+if(!name||!date){
+alert('Please enter the exam name and date.');
 return;
 }
 
+exams.push({
+name:name,
+date:date
+});
+
+saveData('exams',exams);
+
+byId('examName').value='';
+byId('examDate').value='';
+
+renderAll();
+showToast('Examination added');
+}
+
+function deleteExam(index){
+if(!exams[index])return;
+
+if(!confirm('Delete this examination?'))return;
+
+exams.splice(index,1);
+
+saveData('exams',exams);
+renderAll();
+
+showToast('Examination deleted');
+}
+
+function renderExams(){
+const list=byId('examList');
+
+const sorted=exams
+.map((exam,index)=>({...exam,index}))
+.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+
+if(sorted.length===0){
+list.innerHTML='<div class="empty">No examinations added yet.</div>';
+return;
+}
+
+list.innerHTML=sorted.map(exam=>{
+const days=dateDifference(exam.date);
+
+let countdown='';
+
+if(days>1){
+countdown=days+' days remaining';
+}else if(days===1){
+countdown='Tomorrow';
+}else if(days===0){
+countdown='Today';
+}else{
+countdown='Completed';
+}
+
+return `
+<article class="item">
+
+<div class="item-info">
+<b>${escapeHTML(exam.name)}</b>
+<small>${escapeHTML(formatDate(exam.date))}</small>
+<span class="time">${countdown}</span>
+</div>
+
+<div class="item-actions">
+<button type="button"
+class="mini red"
+data-action="delete-exam"
+data-index="${exam.index}">
+Delete
+</button>
+</div>
+
+</article>`;
+}).join('');
+}
+
+/* ==============================
+   PROGRESS TRACKER
+============================== */
+
+function renderProgress(){
+const total=tasks.length;
+
+const completed=tasks.filter(task=>task.done).length;
+const pending=total-completed;
+
+const percentage=total===0?0:Math.round((completed/total)*100);
+
+byId('progressPercent').textContent=percentage+'%';
+byId('progressFill').style.width=percentage+'%';
+
+byId('progressText').textContent=
+completed+' of '+total+' tasks completed';
+
+byId('completedCount').textContent=completed;
+byId('pendingCount').textContent=pending;
+
+const completedStudy=studies.filter(study=>study.done).length;
+
+byId('completedSessions').textContent=completedStudy;
+}
+
+/* ==============================
+   RENDER EVERYTHING
+============================== */
+
+function renderAll(){
+renderStudies();
+renderTasks();
+renderExams();
+renderProgress();
+}
+
+/* ==============================
+   NOTIFICATIONS
+============================== */
+
+let notificationsEnabled=false;
+
+function enableNotifications(){
+if(!('Notification' in window)){
+byId('notificationStatus').textContent=
+'Notifications are not supported by this browser.';
+
+showToast('Notifications are not supported');
+return;
+}
+
+if(Notification.permission==='granted'){
+notificationsEnabled=true;
+
+byId('notificationStatus').textContent=
+'Notifications enabled. Keep NOVA open to receive reminders.';
+
+showToast('Notifications enabled');
+return;
+}
+
+if(Notification.permission==='denied'){
+byId('notificationStatus').textContent=
+'Notifications are blocked. Allow them in your browser settings.';
+
+showToast('Notifications are blocked');
+return;
+}
+
+Notification.requestPermission().then(permission=>{
+if(permission==='granted'){
+notificationsEnabled=true;
+
+byId('notificationStatus').textContent=
+'Notifications enabled. Keep NOVA open to receive reminders.';
+
+showToast('Notifications enabled');
+}else{
+byId('notificationStatus').textContent=
+'Notification permission was not granted.';
+}
+});
+}
+
+function sendNotification(title,message){
+if(!notificationsEnabled||Notification.permission!=='granted')return;
+
 try{
+new Notification(title,{
+body:message,
+icon:''
+});
+}catch(error){
+console.log('Notification could not be displayed.');
+}
+}
 
-const p=await Notification.requestPermission();
+function checkStudyReminders(){
+if(!notificationsEnabled)return;
 
-if(p==='granted'){
+const now=new Date();
 
-document.getElementById('notificationStatus').textContent=
-'Notifications enabled. Keep NOVA open to receive reminder
+studies.forEach((study,index)=>{
+if(study.done||!study.date||!study.time||!study.endTime)return;
+
+const start=new Date(study.date+'T'+study.time);
+const end=new Date(study.date+'T'+study.endTime);
+
+const before=new Date(start.getTime()-5*60000);
+
+const reminders=[
+{
+time:before,
+type:'before',
+title:'Study session coming up',
+message:study.subject+' starts in 5 minutes.'
+},
+{
+time:start,
+type:'start',
+title:'Time to study!',
+message:'Your '+study.subject+' session starts now.'
+},
+{
+time:end,
+type:'end',
+title:'Study session finished',
+message:'Your planned '+study.subject+' session has ended.'
+}
+];
+
+reminders.forEach(reminder=>{
+const difference=Math.abs(now.getTime()-reminder.time.getTime());
+
+if(difference<=20000){
+const key=[
+index,
+study.date,
+study.time,
+study.endTime,
+reminder.type
+].join('_');
+
+let notified=[];
+
+try{
+notified=JSON.parse(
+localStorage.getItem('nova_notified')||'[]'
+);
+
+if(!Array.isArray(notified))notified=[];
+}catch(error){
+notified=[];
+}
+
+if(!notified.includes(key)){
+sendNotification(
+reminder.title,
+reminder.message
+);
+
+notified.push(key);
+
+try{
+localStorage.setItem(
+'nova_notified',
+JSON.stringify(notified)
+);
+}catch(error){
+console.log('Unable to save reminder status.');
+}
+}
+}
+});
+});
+}
+
+/* ==============================
+   BUTTON ACTIONS
+============================== */
+
+document.addEventListener('click',event=>{
+const pageButton=event.target.closest('[data-page]');
+
+if(pageButton){
+const page=pageButton.dataset.page;
+showPage(page);
+return;
+}
+
+const actionButton=event.target.closest('[data-action]');
+
+if(!actionButton)return;
+
+const action=actionButton.dataset.action;
+const index=Number(actionButton.dataset.index);
+
+switch(action){
+
+case 'home':
+showPage('home');
+break;
+
+case 'save-study':
+saveStudy();
+break;
+
+case 'cancel-study':
+cancelStudyEdit();
+break;
+
+case 'edit-study':
+editStudy(index);
+break;
+
+case 'delete-study':
+deleteStudy(index);
+break;
+
+case 'add-task':
+addTask();
+break;
+
+case 'delete-task':
+deleteTask(index);
+break;
+
+case 'add-exam':
+addExam();
+break;
+
+case 'delete-exam':
+deleteExam(index);
+break;
+
+case 'notifications':
+enableNotifications();
+break;
+
+}
+});
+
+/* ==============================
+   CHECKBOX ACTIONS
+============================== */
+
+document.addEventListener('change',event=>{
+const element=event.target;
+
+if(!element.matches('[data-action]'))return;
+
+const action=element.dataset.action;
+const index=Number(element.dataset.index);
+
+if(action==='toggle-study'){
+toggleStudy(index);
+}
+
+if(action==='toggle-task'){
+toggleTask(index);
+}
+});
+
+/* ==============================
+   DATE FILTER
+============================== */
+
+byId('timetableDate').value=todayString();
+
+byId('timetableDate').addEventListener('change',()=>{
+renderStudies();
+});
+
+/* ==============================
+   KEYBOARD SUPPORT
+============================== */
+
+byId('studySubject').addEventListener('keydown',event=>{
+if(event.key==='Enter'){
+event.preventDefault();
+saveStudy();
+}
+});
+
+byId('taskInput').addEventListener('keydown',event=>{
+if(event.key==='Enter'){
+event.preventDefault();
+addTask();
+}
+});
+
+byId('examName').addEventListener('keydown',event=>{
+if(event.key==='Enter'){
+event.preventDefault();
+addExam();
+}
+});
+
+/* ==============================
+   INITIALISE NOVA
+============================== */
+
+renderAll();
+
+showPage(readPageFromHash(),false);
+
+if('Notification' in window&&Notification.permission==='granted'){
+notificationsEnabled=true;
+
+byId('notificationStatus').textContent=
+'Notifications are enabled. Keep NOVA open to receive reminders.';
+}
+
+setInterval(checkStudyReminders,15000);
+
+</script>
+
+</body>
+</html>
