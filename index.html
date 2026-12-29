@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#065f46">
+<title>NOVA | Student Productivity</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#f0fdf7;
+ color:#12372a;
+}
+
+header{
+ background:linear-gradient(135deg,#064e3b,#047857);
+ color:white;
+ text-align:center;
+ padding:38px 15px 34px;
+}
+
+header h1{
+ font-size:52px;
+ font-weight:900;
+ letter-spacing:8px;
+}
+
+header p{
+ margin-top:10px;
+ color:#d1fae5;
+ font-size:14px;
+ letter-spacing:.5px;
+}
+
+.container{
+ max-width:850px;
+ margin:27px auto;
+ padding:0 16px;
+}
+
+.welcome{margin-bottom:23px}
+
+.welcome h2{
+ font-size:23px;
+ margin-bottom:7px;
+ color:#064e3b;
+}
+
+.welcome p{
+ font-size:14px;
+ color:#64748b;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.card{
+ background:white;
+ border:1px solid #d1fae5;
+ border-radius:17px;
+ padding:21px 17px;
+ min-height:135px;
+ cursor:pointer;
+ box-shadow:0 4px 14px rgba(6,95,70,.07);
+ transition:.2s;
+}
+
+.card:active{transform:scale(.97)}
+
+.card .emoji{font-size:30px}
+
+.card h3{
+ margin-top:13px;
+ font-size:16px;
+ color:#065f46;
+}
+
+.card p{
+ margin-top:6px;
+ color:#718096;
+ font-size:12px;
+ line-height:1.5;
+}
+
+.page{
+ display:none;
+ background:white;
+ border:1px solid #d1fae5;
+ border-radius:17px;
+ padding:20px;
+ margin-top:18px;
+ box-shadow:0 4px 14px rgba(6,95,70,.07);
+}
+
+.page.active{display:block}
+
+.page h2{
+ margin-bottom:17px;
+ color:#065f46;
+}
+
+.back{
+ border:0;
+ background:#d1fae5;
+ color:#065f46;
+ padding:10px 15px;
+ border-radius:9px;
+ margin-bottom:18px;
+ font-weight:bold;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ color:#475569;
+}
+
+input:not([type=checkbox]){
+ width:100%;
+ padding:12px;
+ border:1px solid #cbded3;
+ border-radius:9px;
+ margin:8px 0 14px;
+ font-size:14px;
+ background:#fafffc;
+}
+
+button.action{
+ background:#047857;
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button.action:active{background:#064e3b}
+
+.item{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ border:1px solid #d1fae5;
+ padding:12px;
+ border-radius:10px;
+ margin-top:10px;
+}
+
+.item span{
+ flex:1;
+ overflow-wrap:anywhere;
+ font-size:14px;
+}
+
+.item small{
+ color:#64748b;
+ line-height:1.7;
+}
+
+.delete{
+ border:0;
+ background:#fee2e2;
+ color:#b91c1c;
+ padding:8px 10px;
+ border-radius:7px;
+ cursor:pointer;
+}
+
+.done{
+ text-decoration:line-through;
+ color:#94a3b8;
+}
+
+.empty{
+ color:#94a3b8;
+ font-size:13px;
+ margin-top:15px;
+}
+
+.stat{
+ background:#ecfdf5;
+ padding:16px;
+ border-radius:12px;
+ margin-top:15px;
+}
+
+.progress-bg{
+ height:12px;
+ background:#d1fae5;
+ border-radius:10px;
+ overflow:hidden;
+ margin:13px 0;
+}
+
+.progress-fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#047857,#34d399);
+ transition:.3s;
+}
+
+footer{
+ text-align:center;
+ color:#94a3b8;
+ font-size:12px;
+ padding:30px 10px;
+}
+
+@media(max-width:450px){
+ header h1{font-size:55px}
+ .grid{gap:11px}
+ .card{padding:16px 13px;min-height:125px}
+ .card h3{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NOVA</h1>
+<p>Plan smarter. Study better. Achieve more.</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome to NOVA 👋</h2>
+<p>Your personal student productivity space.</p>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="openPage('planner')">
+<div class="emoji">📚</div>
+<h3>Study Planner</h3>
+<p>Organise your study sessions.</p>
+</div>
+
+<div class="card" onclick="openPage('tasks')">
+<div class="emoji">✅</div>
+<h3>Task Manager</h3>
+<p>Manage homework and assignments.</p>
+</div>
+
+<div class="card" onclick="openPage('exams')">
+<div class="emoji">📅</div>
+<h3>Exam Countdown</h3>
+<p>Keep track of upcoming exams.</p>
+</div>
+
+<div class="card" onclick="openPage('progress')">
+<div class="emoji">📈</div>
+<h3>Progress Tracker</h3>
+<p>See your completed tasks.</p>
+</div>
+
+</div>
+
+<section class="page" id="planner">
+<button class="back" onclick="home()">← Home</button>
+<h2>📚 Study Planner</h2>
+
+<label>Subject</label>
+<input id="studySubject" placeholder="e.g. Mathematics">
+
+<label>Study date</label>
+<input id="studyDate" type="date">
+
+<label>Study time</label>
+<input id="studyTime" type="time">
+
+<button class="action" onclick="addStudy()">Add study session</button>
+<div id="studyList"></div>
+</section>
+
+<section class="page" id="tasks">
+<button class="back" onclick="home()">← Home</button>
+<h2>✅ Task Manager</h2>
+
+<label>Task</label>
+<input id="taskInput" placeholder="e.g. Complete Science homework">
+
+<label>Due date</label>
+<input id="taskDate" type="date">
+
+<button class="action" onclick="addTask()">Add task</button>
+<div id="taskList"></div>
+</section>
+
+<section class="page" id="exams">
+<button class="back" onclick="home()">← Home</button>
+<h2>📅 Exam Countdown</h2>
+
+<label>Exam name</label>
+<input id="examName" placeholder="e.g. Final Examination">
+
+<label>Exam date</label>
+<input id="examDate" type="date">
+
+<button class="action" onclick="addExam()">Add exam</button>
+<div id="examList"></div>
+</section>
+
+<section class="page" id="progress">
+<button class="back" onclick="home()">← Home</button>
+<h2>📈 Progress Tracker</h2>
+<p>Complete tasks in Task Manager to increase your progress.</p>
+
+<div class="stat">
+<h3 id="progressPercent">0%</h3>
+<div class="progress-bg">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<p id="progressText">0 of 0 tasks completed</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+© 2026 NEXORA TECHNOLOGIES · PROJECT NOVA
+</footer>
+
+<script>
+const load = key => {
+ try{
+  return JSON.parse(localStorage.getItem("nova_"+key))||[];
+ }catch(e){
+  return [];
+ }
+};
+
+const save = (key,data) =>
+ localStorage.setItem("nova_"+key,JSON.stringify(data));
+
+let studies=load("studies");
+let tasks=load("tasks");
+let exams=load("exams");
+
+function openPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ renderAll();
+ window.scrollTo(0,0);
+}
+
+function home(){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ window.scrollTo(0,0);
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function addStudy(){
+ let subject=document.getElementById("studySubject").value.trim();
+ let date=document.getElementById("studyDate").value;
+ let time=document.getElementById("studyTime").value;
+
+ if(!subject||!date||!time){
+  alert("Please fill all fields.");
+  return;
+ }
+
+ studies.push({subject,date,time});
+ save("studies",studies);
+
+ document.getElementById("studySubject").value="";
+ document.getElementById("studyDate").value="";
+ document.getElementById("studyTime").value="";
+
+ renderStudies();
+}
+
+function renderStudies(){
+ let el=document.getElementById("studyList");
+
+ el.innerHTML=studies.length?studies.map((s,i)=>`
+ <div class="item">
+ <span><b>${escapeHTML(s.subject)}</b><br>
+ <small>${escapeHTML(s.date)} · ${escapeHTML(s.time)}</small></span>
+ <button class="delete" onclick="deleteStudy(${i})">Delete</button>
+ </div>`).join(""):'<p class="empty">No study sessions yet.</p>';
+}
+
+function deleteStudy(i){
+ studies.splice(i,1);
+ save("studies",studies);
+ renderStudies();
+}
+
+function addTask(){
+ let name=document.getElementById("taskInput").value.trim();
+ let date=document.getElementById("taskDate").value;
+
+ if(!name||!date){
+  alert("Please enter the task and due date.");
+  return;
+ }
+
+ tasks.push({name,date,done:false});
+ save("tasks",tasks);
+
+ document.getElementById("taskInput").value="";
+ document.getElementById("taskDate").value="";
+
+ renderAll();
+}
+
+function toggleTask(i){
+ tasks[i].done=!tasks[i].done;
+ save("tasks",tasks);
+ renderAll();
+}
+
+function deleteTask(i){
+ tasks.splice(i,1);
+ save("tasks",tasks);
+ renderAll();
+}
+
+function renderTasks(){
+ let el=document.getElementById("taskList");
+
+ el.innerHTML=tasks.length?tasks.map((t,i)=>`
+ <div class="item">
+ <input type="checkbox" style="width:18px;margin:0"
+ ${t.done?"checked":""} onchange="toggleTask(${i})">
+ <span class="${t.done?"done":""}">
+ ${escapeHTML(t.name)}<br>
+ <small>Due: ${escapeHTML(t.date)}</small>
+ </span>
+ <button class="delete" onclick="deleteTask(${i})">Delete</button>
+ </div>`).join(""):'<p class="empty">No tasks added yet.</p>';
+}
+
+function addExam(){
+ let name=document.getElementById("examName").value.trim();
+ let date=document.getElementById("examDate").value;
+
+ if(!name||!date){
+  alert("Please enter the exam name and date.");
+  return;
+ }
+
+ exams.push({name,date});
+ save("exams",exams);
+
+ document.getElementById("examName").value="";
+ document.getElementById("examDate").value="";
+
+ renderExams();
+}
+
+function renderExams(){
+ let el=document.getElementById("examList");
+
+ el.innerHTML=exams.length?exams.map((e,i)=>{
+  let target=new Date(e.date+"T00:00:00");
+  let today=new Date();
+  today.setHours(0,0,0,0);
+
+  let days=Math.ceil((target-today)/86400000);
+  let msg=days<0?"Exam completed":
+          days===0?"Exam is today!":
+          days+" days remaining";
+
+  return `<div class="item">
+  <span><b>${escapeHTML(e.name)}</b><br>
+  <small>${escapeHTML(e.date)} · ${msg}</small></span>
+  <button class="delete" onclick="deleteExam(${i})">Delete</button>
+  </div>`;
+ }).join(""):'<p class="empty">No exams added yet.</p>';
+}
+
+function deleteExam(i){
+ exams.splice(i,1);
+ save("exams",exams);
+ renderExams();
+}
+
+function renderProgress(){
+ let done=tasks.filter(t=>t.done).length;
+ let total=tasks.length;
+ let percent=total?Math.round(done/total*100):0;
+
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("progressFill").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+ done+" of "+total+" tasks completed";
+}
+
+function renderAll(){
+ renderStudies();
+ renderTasks();
+ renderExams();
+ renderProgress();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
