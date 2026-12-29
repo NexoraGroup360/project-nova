@@ -1105,9 +1105,7 @@ data-action="delete-study" data-index="${index}">Delete</button>
 }
 
 function renderStudies(){
-const date=byI
-  d('timetableDate').value||todayString();
-
+const date=byId('timetableDate').value||todayString();
 const filtered=studies
 .map((study,index)=>({...study,index}))
 .filter(study=>study.date===date)
